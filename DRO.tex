@@ -1,0 +1,34 @@
+\documentclass{report}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+
+\title{Distributionally Robust Optimization}
+\author{Vivek Chaudhary}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\chapter{Convex Analysis}
+
+\section{Convex Sets}
+
+\subsection{Definition}
+A set $C \subseteq \mathbb{R}^n$ is said to be \textbf{convex} if, for any two points $x, y \in C$ and any $\lambda$ such that $0 \le \lambda \le 1$, the following condition holds:
+\[
+\lambda x + (1 - \lambda)y \in C
+\]
+Geometrically, this implies that the line segment connecting any two points in the set lies entirely within the set.
+
+\subsection{Properties}
+The following properties are fundamental to the study of convex sets:
+
+\begin{enumerate}
+    \item \textbf{Intersection:} The intersection of any collection of convex sets is itself a convex set.
+    \item \textbf{Affine Images:} If $C$ is a convex set and $f(x) = Ax + b$ is an affine transformation, then the image $f(C)$ is also convex.
+    \item \textbf{Minkowski Sum:} The algebraic sum of two convex sets $C_1$ and $C_2$, defined as $C_1 + C_2 = \{x_1 + x_2 \mid x_1 \in C_1, x_2 \in C_2\}$, is a convex set.
+    \item \textbf{Separating Hyperplane Theorem:} Given two disjoint non-empty convex sets $C_1$ and $C_2$, there exists a hyperplane that separates them.
+\end{enumerate}
+
+\end{document}
