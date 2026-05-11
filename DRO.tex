@@ -1,6 +1,7 @@
 \documentclass{report}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath, amssymb}
+\usepackage[a4paper, margin=1in]{geometry}
 
 \title{Distributionally Robust Optimization}
 \author{Vivek Chaudhary}
@@ -14,21 +15,48 @@
 
 \section{Convex Sets}
 
-\subsection{Definition}
-A set $C \subseteq \mathbb{R}^n$ is said to be \textbf{convex} if, for any two points $x, y \in C$ and any $\lambda$ such that $0 \le \lambda \le 1$, the following condition holds:
-\[
-\lambda x + (1 - \lambda)y \in C
-\]
-Geometrically, this implies that the line segment connecting any two points in the set lies entirely within the set.
+\subsection{Definitions}
+
+\begin{itemize}
+    \item \textbf{Convex Set.} 
+    A set $C \subseteq \mathbb{R}^n$ is said to be convex if, for any two points $x, y \in C$ and any $\lambda$ such that $0 \le \lambda \le 1$, the following condition holds:
+    \[
+    \lambda x + (1 - \lambda)y \in C.
+    \]
+    Geometrically, this implies that the line segment connecting any two points in the set lies entirely within the set.
+
+    \item \textbf{Convex Hull.} 
+    The convex hull of a set $S$ written as $conv(S)$, is the smallest set containing $S$. It equals the set of all convex combinations of points in $S$.
+
+    \item \textbf{Convex Function.}
+    Given a convex set $C \in \mathbb{R}^n$, any function $f : C \rightarrow \mathbb{R}$ is said to be a convex function if:
+    \[
+    f(\lambda(x) + (1 - \lambda)y) \leq \lambda f(x) + (1 - \lambda)f(y)
+    \]  
+
+    \item \textbf{Cone.}
+    A cone is a set $C$ such that $x \in C \Rightarrow \lambda x \in C \text{ for all } \lambda \geq 0$
+
+    \item \textbf{Convex Cone.}
+    A convex cone satisfies both cone property and convexity. Equivalently $\alpha x + \beta y \in C \text{ for all } x,y \in C \text{ and } \alpha, \beta \geq 0$
+
+\end{itemize}
 
 \subsection{Properties}
 The following properties are fundamental to the study of convex sets:
 
 \begin{enumerate}
     \item \textbf{Intersection:} The intersection of any collection of convex sets is itself a convex set.
+    \item \textbf{Union:} The union of two convex sets is generally not a convex set.
     \item \textbf{Affine Images:} If $C$ is a convex set and $f(x) = Ax + b$ is an affine transformation, then the image $f(C)$ is also convex.
     \item \textbf{Minkowski Sum:} The algebraic sum of two convex sets $C_1$ and $C_2$, defined as $C_1 + C_2 = \{x_1 + x_2 \mid x_1 \in C_1, x_2 \in C_2\}$, is a convex set.
+    \item \textbf{Cartesian Product:} The cartesian product of two convex sets $C_1$ and $C_2$, $C_1 \times C_2$ is also convex.
     \item \textbf{Separating Hyperplane Theorem:} Given two disjoint non-empty convex sets $C_1$ and $C_2$, there exists a hyperplane that separates them.
+    \item \textbf{Carathéodory's Theorem:} Any point in convex hull of set $S \subseteq \mathbb{R}^n$ can be written as a convex combination of at most $n + 1$ points from  $S$.
+    \item \textbf{Radon's Theorem:} Any set of $n + 2$ points in $\mathbb{R}^n$ can be partitioned into two subsets whose convex hulls intersect.
+    \item \textbf{Helly's Theorem:} For a finite collection of convext sets in $\mathbb{R}^n$: f every $n + 1$ of them have a common point, then they all have a common point.
+    \item \textbf{Supporting Hyperplane Theorem:} At the boundary of any convex set, there exists a supporting hyperplane which touches the convex set, but does not cut through the convex set.
+    \item \textbf{Krein–Milman Theorem:} A compact convex set in a locally convex topological vector space is the closed convex hull of its extreme points.
 \end{enumerate}
 
 \end{document}
